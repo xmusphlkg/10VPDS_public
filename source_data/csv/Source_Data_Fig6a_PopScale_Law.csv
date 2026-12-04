@@ -1,0 +1,16 @@
+archive,country,pop_tier,episode_id,n_windows,med_ann_cases,end_ann_cases,below_200_floor,mean_zero_frac,tau_csd_ar1_spearman,concord_neg_csd_ar1_spearman,tau_csd_multilag_recovery,concord_neg_csd_multilag_recovery,tau_info_sample_entropy_inv,concord_neg_info_sample_entropy_inv,tau_Locked_MonoLog_Persist5,concord_neg_Locked_MonoLog_Persist5,tau_sp_fixed_sync,concord_neg_sp_fixed_sync,tau_sp_node_mixed_ar1,concord_neg_sp_node_mixed_ar1,tau_sp_dominant_eig_share,concord_neg_sp_dominant_eig_share
+US_Tycho_Century,United States,LargePop_>=100M,US_Diphtheria_City_Retreat_1922_1947,26,16187.2,3320.6,False,0.0,-0.378,True,-0.28,True,0.0,False,-0.305,True,,,,,,
+China_76yr,China,LargePop_>=100M,CN_Pertussis_wP_Retreat_1990_1999,6,7641.5,6716.8,False,0.0,0.2,False,-0.2,True,0.467,False,-0.067,True,0.333,False,-0.333,True,0.333,False
+US_Tycho_Century,United States,LargePop_>=100M,US_Mumps_ElimRetreat_1974_2002,29,4986.2,305.2,False,0.0,-0.419,True,-0.532,True,0.133,False,-0.458,True,-0.522,True,-0.754,True,-0.498,True
+US_Tycho_Century,United States,LargePop_>=100M,US_Smallpox_Eradication_1934_1952,19,3778.6,147.5,True,0.0,-0.567,True,-0.474,True,0.181,False,-0.52,True,-0.017,True,-0.617,True,-0.133,True
+China_76yr,China,LargePop_>=100M,CN_ECM_DeepRetreat_1988_2019,28,2412.3,108.2,True,0.0,-0.751,True,-0.619,True,-0.318,True,-0.698,True,-0.619,True,-0.519,True,-0.545,True
+US_Tycho_Century,United States,LargePop_>=100M,US_Polio_ElimRetreat_1958_1968,11,2289.0,76.0,True,0.002,-0.564,True,-0.636,True,-0.2,True,-0.564,True,0.286,False,-0.571,True,0.143,False
+US_Tycho_Century,United States,LargePop_>=100M,US_Pertussis_wPTrough_1978_1989,12,1514.5,3095.6,False,0.0,-0.576,True,-0.727,True,-0.212,True,-0.667,True,-0.515,True,-0.424,True,-0.364,True
+GlobalID2_9Countries,Germany,SmallMedPop_<100M,DEU_Measles_Control_2001_2020,16,967.1,478.0,False,0.011,0.2,False,0.233,False,0.467,False,0.15,False,0.233,False,-0.2,True,0.25,False
+China_76yr,China,LargePop_>=100M,CN_Polio_TrueElim_1991_1999,9,795.6,35.2,True,0.03,-0.222,True,-0.167,True,-0.333,True,-0.167,True,-0.611,True,-0.667,True,-0.778,True
+US_Tycho_Century,United States,LargePop_>=100M,US_Rubella_ElimRetreat_1972_2002,31,610.2,114.9,True,0.01,-0.66,True,-0.462,True,-0.082,True,-0.578,True,-0.693,True,-0.603,True,-0.492,True
+US_Tycho_Century,United States,LargePop_>=100M,US_Measles_Post1991_Elim_1991_2002,12,553.5,55.2,True,0.049,-0.818,True,-0.636,True,-0.26,True,-0.636,True,-0.067,True,-0.6,True,-0.333,True
+China_76yr,China,LargePop_>=100M,CN_Diphtheria_TrueElim_1980_1999,18,392.1,41.0,True,0.019,-0.49,True,-0.203,True,-0.204,True,-0.346,True,-0.632,True,-0.662,True,-0.676,True
+GlobalID2_9Countries,Japan,LargePop_>=100M,JPN_Measles_ElimRetreat_2012_2020,5,214.6,246.8,False,0.058,-0.2,True,-0.2,True,0.0,False,-0.2,True,,,,,,
+GlobalID2_9Countries,Australia,SmallMedPop_<100M,AUS_Measles_ElimRetreat_2000_2015,12,76.3,188.8,True,0.133,0.788,False,0.091,False,0.091,False,0.212,False,0.122,False,0.111,False,0.0,False
+GlobalID2_9Countries,South Korea,SmallMedPop_<100M,KOR_Measles_ElimRetreat_2001_2014,10,55.6,141.6,True,0.407,0.2,False,-0.511,True,-0.244,True,-0.333,True,,,,,,

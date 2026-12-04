@@ -1,0 +1,17 @@
+model,strategy,elim_prob_pct,elim_ci90_lo,elim_ci90_hi,cases_averted_med,avert_ci90_lo,avert_ci90_hi
+M1_Spatial_Metapop,MR0_StatusQuo,0.0,0.0,0.0,0.0,0.0,0.0
+M1_Spatial_Metapop,MR1_Delayed_Endemic_2028,0.0,0.0,0.0,87.4,61.5,99.1
+M1_Spatial_Metapop,MR2_PostDesync_Uniform_2025,86.7,80.0,93.3,99.9,99.8,100.0
+M1_Spatial_Metapop,MR3_PostDesync_Targeted_2025,3.3,0.0,6.7,63.5,54.5,99.7
+M2_AgeContact_SEIRV,MR0_StatusQuo,5.0,1.7,10.0,0.0,0.0,0.0
+M2_AgeContact_SEIRV,MR1_Delayed_Endemic_2028,5.0,1.7,10.0,95.6,56.9,99.6
+M2_AgeContact_SEIRV,MR2_PostDesync_Uniform_2025,86.7,80.0,93.3,100.0,98.4,100.0
+M2_AgeContact_SEIRV,MR3_PostDesync_Targeted_2025,85.0,76.7,91.7,100.0,98.7,100.0
+M4_NegBin_Branching,MR0_StatusQuo,6.7,1.7,11.7,0.0,0.0,0.0
+M4_NegBin_Branching,MR1_Delayed_Endemic_2028,40.0,30.0,50.0,89.9,-38.6,100.0
+M4_NegBin_Branching,MR2_PostDesync_Uniform_2025,46.7,36.7,56.7,95.5,-36.8,100.0
+M4_NegBin_Branching,MR3_PostDesync_Targeted_2025,51.7,41.7,61.7,97.5,9.0,100.0
+MultiModel_LOP_Ensemble,MR0_StatusQuo,3.9,0.0,6.7,0.0,0.0,0.0
+MultiModel_LOP_Ensemble,MR1_Delayed_Endemic_2028,15.0,0.0,40.0,92.1,2.4,99.8
+MultiModel_LOP_Ensemble,MR2_PostDesync_Uniform_2025,73.3,46.7,86.7,99.9,31.0,100.0
+MultiModel_LOP_Ensemble,MR3_PostDesync_Targeted_2025,46.7,3.3,85.0,97.9,43.9,100.0

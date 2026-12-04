@@ -1,0 +1,442 @@
+# ==============================================================================
+# Pre-Specified External Validation Configuration (Nature Communications Revision)
+# ==============================================================================
+# PROTOCOL LOCK DECLARATION (看数据之前已设定):
+# All country breakpoints (split_years), positive/negative transition episodes,
+# observation-process null baseline/target eras, and detectability floor thresholds
+# in this file were PRE-SPECIFIED BEFORE inspecting any external country surveillance
+# data or computing external EWS outcomes (corresponding to Supplementary Note 9
+# and Supplementary Tables 14-15). Do NOT alter episode windows post-hoc after
+# viewing external EWS results; any exploratory post-hoc sensitivity windows must
+# be run in a separate sensitivity config and explicitly labeled exploratory.
+# ==============================================================================
+
+protocol_metadata:
+  status: "pre_specified_before_external_data_inspection"
+  protocol_version: "1.0"
+  corresponding_si_note: "Supplementary Note 9 (#note-s9)"
+  corresponding_si_tables: "Supplementary Tables 14-15 (#table-s14, #table-s15)"
+  strict_no_column_guessing: true
+
+analysis_parameters:
+  window_years: 5
+  min_months_per_window: 48
+  sigma_mo_temporal: 18.0
+  sigma_mo_spatial: 12.0
+  n_surrogates: 500
+  n_obs_null_sim: 1000
+  seed: 202609
+  # Detectability floor & data health-check thresholds (from Module 10 / Table S13)
+  health_check:
+    thinning_breakdown_cases_per_yr: 200.0
+    detectability_floor_low_cases_per_yr: 380.0
+    detectability_floor_high_cases_per_yr: 1250.0
+    annual_reconciliation_rel_tol: 0.05   # Flag >5% discrepancy vs WHO / reference annual table
+    max_missing_month_frac_warn: 0.05
+
+# Optional WHO / official annual totals CSV for data health-check reconciliation
+# Expected columns: country, disease, year, annual_cases_ref (configurable below)
+reference_annual_totals:
+  enabled: false
+  path: "input/reference/who_annual_reference.csv"
+  column_map:
+    country: "country"
+    disease: "disease"
+    year: "year"
+    annual_cases_ref: "annual_cases_ref"
+
+# ==============================================================================
+# Per-Country Frozen Regime Breakpoints & Mandatory Constraints
+# ==============================================================================
+country_breakpoints:
+  United States:
+    Pertussis:
+      split_years: [1997, 2015]
+      mandatory_split_years: [2015]
+      notes: "1997 full DTaP infant schedule transition; 2015 Project Tycho (1916-2014) to modern CDC NNDSS (2015+) archive stitch."
+    Measles:
+      split_years: [2015]
+      mandatory_split_years: [2015]
+      notes: "2015 Project Tycho to modern CDC NNDSS archive stitch; 2000 US measles elimination certification."
+    Polio:
+      split_years: []
+      mandatory_split_years: []
+      notes: "Historical Project Tycho archive (IPV 1955 / OPV 1961)."
+    Diphtheria:
+      split_years: []
+      mandatory_split_years: []
+      notes: "Historical Project Tycho archive."
+
+  United Kingdom:
+    Pertussis:
+      split_years: [2004, 2012]
+      mandatory_split_years: [2004]
+      notes: "2004 wP->aP primary switch & serology/oral-fluid diagnostic expansion; Oct 2012 maternal Tdap introduction."
+    Measles:
+      split_years: [1988]
+      mandatory_split_years: []
+      notes: "1988 MMR introduction; audit low-count thinning floor (<200/yr)."
+
+  Australia:
+    Pertussis:
+      split_years: [1999, 2008]
+      mandatory_split_years: [1999]
+      notes: "1997-1999 wP->aP switch; 2003 removal of 18-mo booster; 2007-2011 Medicare-subsidized PCR diagnostic expansion (audit ascertainment ramps)."
+    Measles:
+      split_years: []
+      mandatory_split_years: []
+      notes: "2014 WHO Western Pacific measles elimination verification; expect low-count thinning floor (<200/yr)."
+
+  Japan:
+    Pertussis:
+      split_years: [2018]
+      mandatory_split_years: [2018]
+      notes: "MANDATORY split_year=2018: Jan 2018 switch from pediatric sentinel (~3,000 clinics) to nationwide all-case notifiable surveillance. Never fit unbroken series across 2017-2018."
+    Measles:
+      split_years: [2008]
+      mandatory_split_years: []
+      notes: "2008 all-case notifiable transition; 2015 WHO measles elimination verification."
+
+# ==============================================================================
+# Per-Source Loader Configurations & Editable Column Maps (NO GUESSING)
+# ==============================================================================
+# To run on your downloaded files:
+#   1. Place raw files in the corresponding input/<country>/ path.
+#   2. Set `enabled: true` for each source you have placed.
+#   3. If the portal's CSV/Excel header names differ from the defaults below,
+#      edit `column_map` directly—loaders will raise an explicit error listing
+#      actual file columns rather than guessing.
+sources:
+  us_tycho:
+    loader: "us_tycho_nndss"
+    subsource: "tycho"
+    enabled: false
+    path: "input/us/tycho_weekly.csv"
+    country: "United States"
+    week_convention: "mmwr"   # 'mmwr' or 'iso'; maps week midpoint Thursday -> calendar month; handles Week 53
+    disease_map:
+      PERTUSSIS: "Pertussis"
+      "WHOOPING COUGH": "Pertussis"
+      Pertussis: "Pertussis"
+      MEASLES: "Measles"
+      Measles: "Measles"
+      POLIO: "Polio"
+      POLIOMYELITIS: "Polio"
+      Polio: "Polio"
+      DIPHTHERIA: "Diphtheria"
+      Diphtheria: "Diphtheria"
+    column_map:
+      disease: "disease"
+      # Provide EITHER (year + week) OR epi_week (YYYYWW integer) OR period_start_date
+      epi_week: "epi_week"         # e.g. 199501..199553 (Project Tycho Level 1)
+      year: null                   # optional if using separate year/week columns
+      week: null
+      date: null                   # optional YYYY-MM-DD (e.g. PeriodStartDate in Tycho Level 2)
+      cases: "number"              # e.g. 'number' (Tycho L1) or 'CountValue' (Tycho L2)
+      region: "state"              # optional state column (e.g. 'state' or 'Admin1Name'); set null if national-only
+      population: null
+    exclude_region_values: ["UNITED STATES", "US", "TOTAL", "NATIONAL"]
+
+  us_nndss:
+    loader: "us_tycho_nndss"
+    subsource: "nndss"
+    enabled: false
+    path: "input/us/cdc_nndss_weekly.csv"
+    country: "United States"
+    week_convention: "mmwr"
+    disease_map:
+      Pertussis: "Pertussis"
+      PERTUSSIS: "Pertussis"
+      Measles: "Measles"
+      "Measles, Indigenous": "Measles"
+      "Measles, Imported": "Measles"
+    column_map:
+      disease: "disease"           # If single-disease CDC export without disease column, set null & use fixed_disease
+      fixed_disease: null
+      epi_week: null
+      year: "MMWR Year"
+      week: "MMWR Week"
+      date: null
+      cases: "Current week"        # Note: CDC NNDSS uses '-' or blank for 0/unreported; loader converts '-' -> 0 with audit count
+      region: "Reporting Area"     # Set null if national-only
+      population: null
+    # Keep only US states+DC when aggregating; exclude national/regional summary rows to avoid double-counting
+    exclude_region_values:
+      - "TOTAL"
+      - "US RESIDENTS"
+      - "UNITED STATES"
+      - "NEW ENGLAND"
+      - "MIDDLE ATLANTIC"
+      - "EAST NORTH CENTRAL"
+      - "WEST NORTH CENTRAL"
+      - "SOUTH ATLANTIC"
+      - "EAST SOUTH CENTRAL"
+      - "WEST SOUTH CENTRAL"
+      - "MOUNTAIN"
+      - "PACIFIC"
+      - "NON-US RESIDENTS"
+      - "TERRITORIES"
+    year_min_inclusive: 2015       # Clean stitch after Project Tycho (<=2014)
+
+  uk_ukhsa_monthly:
+    loader: "uk_ukhsa_noids"
+    subsource: "ukhsa_monthly"
+    enabled: false
+    path: "input/uk/ukhsa_pertussis_monthly.csv"
+    sheet_name: null               # Required only for multi-sheet .xlsx/.xls workbooks
+    skiprows: 0
+    country: "United Kingdom"
+    fixed_disease: "Pertussis"     # Used when UKHSA spreadsheet is single-disease (e.g. lab-confirmed pertussis)
+    layout: "wide"                 # 'wide' (Year column + Jan..Dec columns) or 'long' (year, month, cases)
+    column_map:
+      disease: null                # Optional if file contains multiple diseases
+      year: "Year"
+      month: null                  # Required only when layout == 'long'
+      cases: null                  # Required only when layout == 'long'
+      month_columns: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+      region: null                 # Optional English region column
+      population: null
+
+  uk_noids_weekly:
+    loader: "uk_ukhsa_noids"
+    subsource: "noids_weekly"
+    enabled: false
+    path: "input/uk/ukhsa_noids_weekly.csv"
+    sheet_name: null
+    skiprows: 0
+    country: "United Kingdom"
+    week_convention: "iso"
+    disease_map:
+      "Whooping cough": "Pertussis"
+      Pertussis: "Pertussis"
+      Measles: "Measles"
+    column_map:
+      disease: "Disease"
+      fixed_disease: null
+      year: "Year"
+      week: "Week"
+      date: null                   # Or week-ending date column (YYYY-MM-DD)
+      cases: "Cases"
+      region: "Region"             # Set null if England & Wales national total only
+      population: null
+    exclude_region_values: ["England and Wales", "England", "Total", "All"]
+
+  australia_nndss:
+    loader: "australia_nndss"
+    enabled: false
+    path: "input/australia/nndss_monthly.csv"
+    sheet_name: null
+    skiprows: 0
+    country: "Australia"
+    layout: "long"                 # 'long' (year, month, cases) or 'wide' (Year + Jan..Dec)
+    disease_map:
+      Pertussis: "Pertussis"
+      Measles: "Measles"
+    column_map:
+      disease: "Disease"
+      fixed_disease: null
+      year: "Year"
+      month: "Month"               # Accepts 1-12, Jan-Dec, January-December, or YYYY-MM in date column
+      date: null
+      cases: "Notifications"
+      region: "State"              # ACT, NSW, NT, Qld, SA, Tas, Vic, WA; set null if national-only
+      population: null
+    exclude_region_values: ["Australia", "Total", "National", "AUS"]
+
+  japan_idwr:
+    loader: "japan_idwr"
+    enabled: false
+    path: "input/japan/idwr_weekly.csv"   # May be a single combined CSV/jpinfect export OR a directory of weekly CSVs
+    country: "Japan"
+    week_convention: "iso"
+    disease_map:
+      Pertussis: "Pertussis"
+      "百日咳": "Pertussis"
+      Measles: "Measles"
+      "麻しん": "Measles"
+      "麻疹": "Measles"
+    column_map:
+      disease: "disease"
+      fixed_disease: null
+      year: "year"
+      week: "week"
+      date: null
+      cases: "cases"
+      region: "prefecture"         # 47 prefectures; set null if national-only
+      population: null
+    exclude_region_values: ["Total", "Japan", "全国", "総数"]
+    enforce_pertussis_split_2018: true
+
+# ==============================================================================
+# Pre-Specified Transition Episodes & Observation-Process Null Windows
+# (Exact 1-to-1 match with external_episodes_template.csv & Supplementary Note 9)
+# ==============================================================================
+episodes:
+  - episode_id: "UK_Pertussis_PostAP_2004_2011"
+    country: "United Kingdom"
+    disease: "Pertussis"
+    start_year: 2004
+    end_year: 2011
+    expected_direction: "positive"
+    outcome_label: 1
+    pre_surge_cutoff_year: 2011
+    category: "Latent_Resurgence_Pre2012"
+    split_years: [2004]
+    obs_null: {base_start: 1995, base_end: 2003, target_start: 2005, target_end: 2011}
+    rationale: "Post-2004 wP-to-aP switch buildup preceding the 2012 UK pertussis epidemic."
+
+  - episode_id: "UK_Pertussis_Pre2024_2014_2023"
+    country: "United Kingdom"
+    disease: "Pertussis"
+    start_year: 2014
+    end_year: 2023
+    expected_direction: "positive"
+    outcome_label: 1
+    pre_surge_cutoff_year: 2022
+    category: "Latent_Resurgence_Pre2024"
+    split_years: [2004, 2012]
+    obs_null: {base_start: 1995, base_end: 2003, target_start: 2014, target_end: 2019}
+    rationale: "Post-maternal-Tdap inter-epidemic phase preceding the 2023-2024 UK resurgence (audit NPI trough separately)."
+
+  - episode_id: "UK_Measles_ElimRetreat_1988_2005"
+    country: "United Kingdom"
+    disease: "Measles"
+    start_year: 1988
+    end_year: 2005
+    expected_direction: "negative"
+    outcome_label: 0
+    pre_surge_cutoff_year: null
+    category: "Subcritical_Retreat"
+    split_years: [1988]
+    obs_null: null
+    rationale: "Post-MMR suppression control (check detectability floor <200/yr)."
+
+  - episode_id: "US_Pertussis_wPRetreat_1960_1980"
+    country: "United States"
+    disease: "Pertussis"
+    start_year: 1960
+    end_year: 1980
+    expected_direction: "negative"
+    outcome_label: 0
+    pre_surge_cutoff_year: null
+    category: "wP_Suppression"
+    split_years: []
+    obs_null: null
+    rationale: "Whole-cell DTP suppression retreating toward US historical trough (~1,000-2,000 cases/yr)."
+
+  - episode_id: "US_Pertussis_PostDTaP_1992_2004"
+    country: "United States"
+    disease: "Pertussis"
+    start_year: 1992
+    end_year: 2004
+    expected_direction: "positive"
+    outcome_label: 1
+    pre_surge_cutoff_year: 2003
+    category: "Latent_Resurgence_PostDTaP"
+    split_years: [1997]
+    obs_null: {base_start: 1975, base_end: 1989, target_start: 1993, target_end: 2003}
+    rationale: "Early DTaP transition (1991 booster / 1997 full schedule) preceding the 2004-2005 US resurgence."
+
+  - episode_id: "US_Pertussis_Pre2012_1997_2011"
+    country: "United States"
+    disease: "Pertussis"
+    start_year: 1997
+    end_year: 2011
+    expected_direction: "positive"
+    outcome_label: 1
+    pre_surge_cutoff_year: 2009
+    category: "Latent_Resurgence_Pre2012"
+    split_years: [1997]
+    obs_null: {base_start: 1975, base_end: 1989, target_start: 1997, target_end: 2009}
+    rationale: "Acellular-era pre-2012 resurgence buildup (2012 peak ~48,277 cases)."
+
+  - episode_id: "US_Measles_ElimRetreat_1980_2000"
+    country: "United States"
+    disease: "Measles"
+    start_year: 1980
+    end_year: 2000
+    expected_direction: "negative"
+    outcome_label: 0
+    pre_surge_cutoff_year: null
+    category: "True_Elimination"
+    split_years: []
+    obs_null: null
+    rationale: "Retreat toward 2000 US indigenous measles elimination certification."
+
+  - episode_id: "US_Polio_ElimRetreat_1958_1972"
+    country: "United States"
+    disease: "Polio"
+    start_year: 1958
+    end_year: 1972
+    expected_direction: "negative"
+    outcome_label: 0
+    pre_surge_cutoff_year: null
+    category: "True_Elimination"
+    split_years: []
+    obs_null: null
+    rationale: "Post-IPV/OPV elimination retreat control in Project Tycho."
+
+  - episode_id: "US_Diphtheria_ElimRetreat_1955_1975"
+    country: "United States"
+    disease: "Diphtheria"
+    start_year: 1955
+    end_year: 1975
+    expected_direction: "negative"
+    outcome_label: 0
+    pre_surge_cutoff_year: null
+    category: "True_Elimination"
+    split_years: []
+    obs_null: null
+    rationale: "Sustained diphtheria elimination control in Project Tycho."
+
+  - episode_id: "AUS_Pertussis_PostAP_1999_2008"
+    country: "Australia"
+    disease: "Pertussis"
+    start_year: 1999
+    end_year: 2008
+    expected_direction: "positive"
+    outcome_label: 1
+    pre_surge_cutoff_year: 2007
+    category: "Latent_Resurgence_PostAP"
+    split_years: [1999]
+    obs_null: {base_start: 1991, base_end: 1998, target_start: 1999, target_end: 2007}
+    rationale: "Post-1999 aP switch and 2003 18-mo booster removal preceding Australia's 2008-2011 epidemic (audit PCR ramp null)."
+
+  - episode_id: "AUS_Measles_ElimRetreat_1996_2015"
+    country: "Australia"
+    disease: "Measles"
+    start_year: 1996
+    end_year: 2015
+    expected_direction: "negative"
+    outcome_label: 0
+    pre_surge_cutoff_year: null
+    category: "True_Elimination"
+    split_years: []
+    obs_null: null
+    rationale: "Retreat toward 2014 WHO measles elimination verification (audit <200/yr detectability floor)."
+
+  - episode_id: "JPN_Pertussis_Sentinel_2000_2017"
+    country: "Japan"
+    disease: "Pertussis"
+    start_year: 2000
+    end_year: 2017
+    expected_direction: "positive"
+    outcome_label: 1
+    pre_surge_cutoff_year: 2015
+    category: "Sentinel_Era_Resurgence"
+    split_years: [2018]
+    obs_null: null
+    rationale: "Restricted strictly to pre-Jan-2018 pediatric sentinel system (mandatory split_year=2018)."
+
+  - episode_id: "JPN_Measles_ElimRetreat_2008_2019"
+    country: "Japan"
+    disease: "Measles"
+    start_year: 2008
+    end_year: 2019
+    expected_direction: "negative"
+    outcome_label: 0
+    pre_surge_cutoff_year: null
+    category: "True_Elimination"
+    split_years: [2008]
+    obs_null: null
+    rationale: "All-case notifiable measles retreat toward 2015 WHO elimination verification."

@@ -1,0 +1,7 @@
+detrender,metric,china_pre2004_10fpr_threshold
+segmented_twosided_gauss,Spearman_AR1,0.6573
+segmented_twosided_gauss,Spectral_Reddening,1.8604
+causal_within_gauss,Spearman_AR1,0.7402
+causal_within_gauss,Spectral_Reddening,2.1935
+causal_within_linear,Spearman_AR1,0.7252
+causal_within_linear,Spectral_Reddening,2.25

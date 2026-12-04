@@ -1,0 +1,14 @@
+episode_id,country,disease,start_year,end_year,expected_direction,outcome_label,pre_surge_cutoff_year,category,split_year,obs_null_base_start,obs_null_base_end,obs_null_target_start,obs_null_target_end,rationale
+UK_Pertussis_PostAP_2004_2011,United Kingdom,Pertussis,2004,2011,positive,1,2011.0,Latent_Resurgence_Pre2012,2004,1995.0,2003.0,2005.0,2011.0,Post-2004 wP-to-aP switch buildup preceding the 2012 UK pertussis epidemic.
+UK_Pertussis_Pre2024_2014_2023,United Kingdom,Pertussis,2014,2023,positive,1,2022.0,Latent_Resurgence_Pre2024,2004;2012,1995.0,2003.0,2014.0,2019.0,Post-maternal-Tdap inter-epidemic phase preceding the 2023-2024 UK resurgence (audit NPI trough separately).
+UK_Measles_ElimRetreat_1988_2005,United Kingdom,Measles,1988,2005,negative,0,,Subcritical_Retreat,1988,,,,,Post-MMR suppression control (check detectability floor <200/yr).
+US_Pertussis_wPRetreat_1960_1980,United States,Pertussis,1960,1980,negative,0,,wP_Suppression,,,,,,"Whole-cell DTP suppression retreating toward US historical trough (~1,000-2,000 cases/yr)."
+US_Pertussis_PostDTaP_1992_2004,United States,Pertussis,1992,2004,positive,1,2003.0,Latent_Resurgence_PostDTaP,1997,1975.0,1989.0,1993.0,2003.0,Early DTaP transition (1991 booster / 1997 full schedule) preceding the 2004-2005 US resurgence.
+US_Pertussis_Pre2012_1997_2011,United States,Pertussis,1997,2011,positive,1,2009.0,Latent_Resurgence_Pre2012,1997,1975.0,1989.0,1997.0,2009.0,"Acellular-era pre-2012 resurgence buildup (2012 peak ~48,277 cases)."
+US_Measles_ElimRetreat_1980_2000,United States,Measles,1980,2000,negative,0,,True_Elimination,,,,,,Retreat toward 2000 US indigenous measles elimination certification.
+US_Polio_ElimRetreat_1958_1972,United States,Polio,1958,1972,negative,0,,True_Elimination,,,,,,Post-IPV/OPV elimination retreat control in Project Tycho.
+US_Diphtheria_ElimRetreat_1955_1975,United States,Diphtheria,1955,1975,negative,0,,True_Elimination,,,,,,Sustained diphtheria elimination control in Project Tycho.
+AUS_Pertussis_PostAP_1999_2008,Australia,Pertussis,1999,2008,positive,1,2007.0,Latent_Resurgence_PostAP,1999,1991.0,1998.0,1999.0,2007.0,Post-1999 aP switch and 2003 18-mo booster removal preceding Australia's 2008-2011 epidemic (audit PCR ramp null).
+AUS_Measles_ElimRetreat_1996_2015,Australia,Measles,1996,2015,negative,0,,True_Elimination,,,,,,Retreat toward 2014 WHO measles elimination verification (audit <200/yr detectability floor).
+JPN_Pertussis_Sentinel_2000_2017,Japan,Pertussis,2000,2017,positive,1,2015.0,Sentinel_Era_Resurgence,2018,,,,,Restricted strictly to pre-Jan-2018 pediatric sentinel system (mandatory split_year=2018).
+JPN_Measles_ElimRetreat_2008_2019,Japan,Measles,2008,2019,negative,0,,True_Elimination,2008,,,,,All-case notifiable measles retreat toward 2015 WHO elimination verification.

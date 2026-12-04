@@ -1,0 +1,37 @@
+Sheet_Name,Figure_Panel,Rows,Columns,Description
+Fig1a_76yr_Atlas,Fig. 1a,456,12,"76-year (1950-2025) national annual cases, incidence, CBR, TFR across 6 continuous pathogens"
+Fig1b_Wavelets,Fig. 1b,8360,4,Continuous Morlet wavelet 2D power spectra for Pertussis and Diphtheria (1950-2025)
+Fig1c_Seasonal_R1,Fig. 1c,380,5,"76-year annual seasonal concentration (R1, R_corr) trajectories"
+Fig2a_Causal_AR1,Fig. 2a,244,8,60-month trailing-window Spearman AR(1) and spectral reddening (1980-2025)
+Fig2b_Matched_Vol,Fig. 2b,84,8,"Volume-matched (1,000-10,000 cases/yr) suppression windows across pathogens"
+Fig2b_Thinning_Null,Fig. 2b,4,15,"1,000-replicate temporal binomial-thinning null benchmark summary"
+Fig2c_ROC_Curves,Fig. 2c,642,4,"ROC curve coordinates (FPR, TPR) for Matched-Volume and Strictly Pre-Surge benchmarks"
+Fig2c_AUC_Summary,Fig. 2c,18,7,"ROC/AUC summary with 1,000 stratified bootstrap 95% CIs"
+Fig2d_Episode_Tau,Fig. 2d,10,19,Episode-level Kendall tau trends and 500-rep IAAFT surrogate P values
+Fig3a_b_Spatial_46yr,Fig. 3a-b,409,9,46-year (1984-2025) 31-province rolling spatial synchrony and fadeout front
+Fig3a_Spatial_NetBoot,Fig. 3a / Table 1,72,41,"[ADDED v2] Strict active & fixed balanced-panel spatial synchrony Kendall tau and 1,000-rep province network bootstraps"
+Fig3c_Stress_Test,Fig. 3c,15,15,2020-2025 Hep B-adjusted provincial growth synchrony with bootstrap 95% CIs
+Fig3c_Thinning_Nulls,Fig. 3c,6,20,"[ADDED v2] 1,000-replicate provincial binomial-thinning nulls (Pertussis, Mumps, Rubella, Measles, Hep A)"
+Fig3c_Age_Rewiring,Fig. 3c,8,18,[ADDED v2] 2015-2025 national age-spectrum shifts and Jensen-Shannon divergence (JSD)
+Fig3c_OxCGRT_Audit,Fig. 3c / Table 1,32,27,"[ADDED v2] Eight-pathogen provincial OxCGRT stringency regressions (OLS, HC3, 2,000 permutations, jackknife)"
+Fig3d_Wavefront_31p,Fig. 3d,31,21,31-province 2023-2025 Pertussis East-to-West continental wavefront timing
+Fig4a_Transcritical,Fig. 4a,21,12,Strictly subcritical analytical (R_eff < 1) and discrete-time calibrated 31-province stochastic sweep
+Fig4b_76yr_Sim,Fig. 4b,153,13,"Continuous 76-year 31-province stochastic simulation trajectories (Paths A, B, C)"
+Fig4c_2D_Phase_Grid,Fig. 4c,169,21,"2D perturbation phase diagram across 4,056 continental runs (Delta R vs R_eff,0 and omega)"
+Fig5a_Surv_Bench,Fig. 5a,30,13,Multi-model surveillance comparison and prospective fusion ROC/AUC benchmark
+Fig5a_LeadTime_Audit,Fig. 5a / Note 10,240,36,[ADDED v2] Zero-look-ahead operational vs retrospective pertussis lead times and block-bootstrap uncertainty
+Fig5b_Struct_Robust,Fig. 5b,64,6,"Four-model structural robustness sweep (M1-M4) across R_eff in [0.10, 1.00]"
+Fig6a_PopScale_Law,Fig. 6a / T29b,15,23,[ADDED v3] Main Fig. 6a: 15-episode cross-continental population-scale law (12/12 large-pop vs <200/yr sparse inversion)
+Fig6a_GlobalID2_Health,Fig. 6a / T20,17,26,GlobalID2 external validation: 17 national series across 9 countries & <200/yr detectability audit
+Fig6b_US_51State_Spatial,Fig. 6b / T25a,12,19,"[ADDED v3] Main Fig. 6b: US Project Tycho century 51-state pre-pandemic bidirectional spatial synchrony & 1,000-rep bootstraps"
+Fig6b_GlobalID2_Subnat_Tr,Fig. 6b / T24,13,19,"Main Fig. 6b: GlobalID2 6-country subnational spatial synchrony trends & 1,000-rep network bootstraps"
+Fig6b_GlobalID2_Subnat_Ser,Fig. 6b / T24,140,9,GlobalID2 6-country rolling 5-year subnational spatial synchrony trajectories
+Fig6c_3Archive_Minimax,Fig. 6c / T29a,55,8,[ADDED v3] Main Fig. 6c: 24-indicator & pure-synthetic zero-shot meta-learning two-regime duality & 3-archive Minimax summary
+Fig6c_US_Locked_ROC,Fig. 6c / T27,186,27,[ADDED v3] Main Fig. 6c: Timestamp-locked US Project Tycho blind ROC/AUC & China frozen-threshold transfer (78.4-79.1% vs 50.9%)
+Fig6c_GlobalID2_IAAFT,Fig. 6 / T21,84,23,GlobalID2 14 episodes Kendall tau & 500-rep IAAFT / Holm / BH-FDR
+Fig6c_GlobalID2_ROC_Curves,Fig. 6 / T22,669,6,"GlobalID2 cross-country ROC curve coordinates (FPR, TPR)"
+Fig6c_GlobalID2_ROC_AUC,Fig. 6 / T22,112,20,GlobalID2 cross-country ROC/AUC summary across raw and per-capita strata
+Fig6c_GlobalID2_Transfer,Fig. 6 / T22,42,8,GlobalID2 zero-recalibration transfer of frozen China pre-2004 10% FPR thresholds
+Fig6d_Sim2Real_Weights,Fig. 6d / T28,27,32,[ADDED v3] Main Fig. 6d: Sim-to-real variance sign inversion & epiFFORMA regime dynamic weights
+Fig6d_UK_Native_Audit,Fig. 6d / T26a,7,16,[ADDED v3] Main Fig. 6d: UK UKHSA/NOIDs eligibility audit (0/3 monthly >=48 mo) & native quarterly pertussis scale audit
+Fig6d_UK_Measles_9Reg,Fig. 6d / T26c,6,12,[ADDED v3] Main Fig. 6d: UKHSA 9-region weekly measles spatial synchrony trends (post-2024 decoupling P_boot=0.032 vs pre-2026 P=0.318)

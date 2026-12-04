@@ -1,0 +1,17 @@
+model,scenario,cases_averted_med,cases_averted_mean,ci90_lo,ci90_hi,between_model_var_share
+M1_Spatial_Metapop,P1_China2025_6yr_DTaP,16.27,16.28,14.32,18.02,
+M1_Spatial_Metapop,P2_6yr_Plus_12yr_Adol,36.09,36.11,34.51,37.71,
+M1_Spatial_Metapop,P3_6yr_Plus_Maternal_Tdap,26.45,26.35,24.24,28.54,
+M1_Spatial_Metapop,P4_NextGen_TransBlocking,61.07,61.12,60.44,61.85,
+M2_AgeContact_SEIRV,P1_China2025_6yr_DTaP,6.89,7.14,4.23,10.79,
+M2_AgeContact_SEIRV,P2_6yr_Plus_12yr_Adol,9.82,9.87,5.47,14.43,
+M2_AgeContact_SEIRV,P3_6yr_Plus_Maternal_Tdap,18.47,18.38,14.59,22.06,
+M2_AgeContact_SEIRV,P4_NextGen_TransBlocking,53.48,53.44,50.62,55.84,
+M3_LeakyAP_Asymptomatic,P1_China2025_6yr_DTaP,14.12,15.19,6.39,27.6,
+M3_LeakyAP_Asymptomatic,P2_6yr_Plus_12yr_Adol,25.07,26.47,16.12,41.79,
+M3_LeakyAP_Asymptomatic,P3_6yr_Plus_Maternal_Tdap,23.13,22.42,10.33,33.71,
+M3_LeakyAP_Asymptomatic,P4_NextGen_TransBlocking,68.7,67.15,58.48,72.62,
+MultiModel_LOP_Ensemble,P1_China2025_6yr_DTaP,13.64,12.87,4.93,22.2,45.6
+MultiModel_LOP_Ensemble,P2_6yr_Plus_12yr_Adol,25.07,24.15,7.6,37.41,82.8
+MultiModel_LOP_Ensemble,P3_6yr_Plus_Maternal_Tdap,23.03,22.38,12.99,29.42,31.0
+MultiModel_LOP_Ensemble,P4_NextGen_TransBlocking,60.92,60.57,51.46,71.65,68.6

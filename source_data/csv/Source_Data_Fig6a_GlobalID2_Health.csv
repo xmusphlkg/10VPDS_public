@@ -1,0 +1,18 @@
+country,disease,year_min,year_max,n_expected_months,n_observed_months,n_missing_months,missing_month_pct,sample_missing_months,n_zero_months,zero_month_pct,annual_cases_min,annual_cases_median,annual_cases_mean,annual_cases_max,n_years_lt_200,n_years_lt_380,n_years_lt_1250,detectability_warning,configured_split_years,mandatory_splits_ok,n_regions,spatial_synchrony_ready,who_ref_overlap_years,who_ref_max_rel_diff_pct,who_ref_years_gt_5pct
+Australia,Measles,2000,2026,323,323,0,0.0,,60,18.58,0.0,85.0,98.1,332.0,24,26,26,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+Australia,Pertussis,2000,2026,323,323,0,0.0,,0,0.0,483.0,11958.0,15214.8,57255.0,0,0,2,OK_ABOVE_DETECTABILITY_FLOOR_>=1250/yr,1999.0,True,0,False,0,,0
+Brazil,Pertussis,2007,2026,238,238,0,0.0,,0,0.0,1177.0,6038.0,8785.3,27253.0,0,0,2,OK_ABOVE_DETECTABILITY_FLOOR_>=1250/yr,,True,0,False,0,,0
+Finland,Measles,1995,2026,383,383,0,0.0,,324,84.6,0.0,2.0,3.7,27.0,31,31,31,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+Finland,Pertussis,1995,2026,383,383,0,0.0,,4,1.04,33.0,511.0,584.6,2820.0,5,10,28,CAUTION_PARTIAL_DETECTABILITY_380_1250/yr,2005.0,True,0,False,0,,0
+Germany,Measles,2001,2026,311,311,0,0.0,,18,5.79,8.0,572.0,1093.2,6036.0,6,8,19,CAUTION_PARTIAL_DETECTABILITY_380_1250/yr,,True,0,False,0,,0
+Germany,Pertussis,2013,2026,167,167,0,0.0,,0,0.0,810.0,10320.0,9837.8,25287.0,0,0,1,OK_ABOVE_DETECTABILITY_FLOOR_>=1250/yr,2013.0,True,0,False,0,,0
+Hong Kong,Measles,1997,2026,358,358,0,0.0,,109,30.45,1.0,32.0,49.1,316.0,28,29,29,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+Hong Kong,Pertussis,1997,2026,358,358,0,0.0,,130,36.31,2.0,20.0,25.8,110.0,29,29,29,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+Japan,Measles,2012,2026,171,171,0,0.0,,27,15.79,6.0,155.0,174.6,657.0,8,11,13,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+Japan,Pertussis,2012,2026,171,171,0,0.0,,0,0.0,367.0,2067.0,8696.2,75295.0,0,1,3,OK_ABOVE_DETECTABILITY_FLOOR_>=1250/yr,2018.0,True,0,False,0,,0
+Norway,Measles,1977,2026,599,599,0,0.0,,429,71.62,0.0,4.0,12.1,131.0,49,49,49,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+Norway,Pertussis,1982,2026,539,539,0,0.0,,45,8.35,10.0,2054.5,2180.4,10209.0,17,17,20,OK_ABOVE_DETECTABILITY_FLOOR_>=1250/yr,1998.0,True,0,False,0,,0
+South Korea,Measles,2001,2026,311,311,0,0.0,,137,44.05,0.0,18.0,980.2,23060.0,23,23,24,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+South Korea,Pertussis,2001,2026,311,311,0,0.0,,47,15.11,5.0,66.0,2270.8,48048.0,17,21,23,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+United States,Measles,2022,2026,59,59,0,0.0,,14,23.73,11.0,35.5,189.5,676.0,3,3,4,CRITICAL_BELOW_THINNING_BREAKDOWN_<200/yr,,True,0,False,0,,0
+United States,Pertussis,2006,2026,251,251,0,0.0,,0,0.0,510.0,6022.5,6148.4,15083.0,0,0,2,OK_ABOVE_DETECTABILITY_FLOOR_>=1250/yr,,True,0,False,0,,0

@@ -1,0 +1,10 @@
+# Verified computational environment (Linux x86_64)
+# Python 3.13.5
+numpy>=1.26
+scipy>=1.13
+pandas>=2.2
+scikit-learn>=1.5
+PyYAML>=6.0
+
+# R 4.5.0 packages (install via install.packages in R):
+# ggplot2, dplyr, tidyr, scales, patchwork, grid (Cairo PDF device)

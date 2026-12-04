@@ -1,0 +1,10 @@
+disease,year,week,prefecture,cases
+百日咳,2017,50,Tokyo,12
+百日咳,2017,50,Osaka,8
+百日咳,2017,50,全国,20
+百日咳,2018,1,Tokyo,55
+百日咳,2018,1,Osaka,40
+麻しん,2017,50,Tokyo,1
+麻しん,2017,50,Osaka,0
+麻しん,2018,1,Tokyo,0
+麻しん,2018,1,Osaka,0

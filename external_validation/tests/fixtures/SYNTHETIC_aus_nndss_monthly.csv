@@ -1,0 +1,10 @@
+Disease,Year,Month,State,Notifications
+Pertussis,2008,Jan,NSW,250
+Pertussis,2008,Jan,VIC,180
+Pertussis,2008,Jan,Australia,430
+Pertussis,2008,Feb,NSW,260
+Pertussis,2008,Feb,VIC,190
+Measles,2008,Jan,NSW,0
+Measles,2008,Jan,VIC,1
+Measles,2008,Feb,NSW,0
+Measles,2008,Feb,VIC,0
