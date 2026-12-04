@@ -3,7 +3,7 @@
 Public code, Source Data, 24-indicator zero-shot meta-learning benchmark, and multi-country external validation repository for:
 
 > **Spatiotemporal dynamical indicators and operating boundaries for distinguishing disease elimination from resurgence**  
-> Mengjie Geng\*, Kangguo Li\*, Wentao Song\*, Guzainuer Abudurusuli, Yulun Xie, Jiadong Wu, Ruixin Zhang, Zhouze Chen, Jia Rui, Tianxin Xiang†, Tianmu Chen†  
+> Mengjie Geng\*, Kangguo Li\*, Wentao Song\*, Ruixin Zhang, Guzainuer Abudurusuli, Yulun Xie, Jiadong Wu, Zhouze Chen, Jia Rui, Tianxin Xiang†, Tianmu Chen†  
 > *Nature Communications* (manuscript under submission)
 
 Repository URL: **https://github.com/xmusphlkg/10VPDS_public**  
