@@ -1,0 +1,7 @@
+model,model_lbl,auc_china_matched,auc_us_all,auc_us_measles,auc_us_pertussis,auc_globalid_all,auc_globalid_pre20_ge380
+ann_mean,Annual cases (5-yr mean),0.3864,0.5901,0.713,0.9958,0.8035,0.742
+csd_ar1_spearman,Classical AR(1),0.8707,0.6569,0.5093,0.5792,0.7761,0.6077
+csd_multilag_recovery,Multilag recovery,0.8196,0.6534,0.5556,0.7208,0.8401,0.6875
+MonoLogistic_Temp20,MonoLogistic Temp20 (full),0.7173,0.8527,0.8056,0.5708,0.487,0.4827
+Locked_MonoLog_Persist5,Persist5 (locked US hold-out),0.8636,0.6623,0.5185,0.6625,0.811,
+Locked_epiFFORMA_Persist5,epiFFORMA Persist5 (locked),0.7955,0.6648,0.4722,0.6542,0.8196,

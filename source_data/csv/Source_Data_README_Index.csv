@@ -23,10 +23,10 @@ Fig5a_LeadTime_Audit,Fig. 5a / Note 10,240,36,[ADDED v2] Zero-look-ahead operati
 Fig5b_Struct_Robust,Fig. 5b,64,6,"Four-model structural robustness sweep (M1-M4) across R_eff in [0.10, 1.00]"
 Fig6a_PopScale_Law,Fig. 6a / T29b,15,23,[ADDED v3] Main Fig. 6a: 15-episode cross-continental population-scale law (12/12 large-pop vs <200/yr sparse inversion)
 Fig6a_GlobalID2_Health,Fig. 6a / T20,17,26,GlobalID2 external validation: 17 national series across 9 countries & <200/yr detectability audit
-Fig6b_US_51State_Spatial,Fig. 6b / T25a,12,19,"[ADDED v3] Main Fig. 6b: US Project Tycho century 51-state pre-pandemic bidirectional spatial synchrony & 1,000-rep bootstraps"
+Fig6b_US_51State_Spatial,Fig. 6b / T25a,12,28,"[UPDATED v4] Main Fig. 6b / T25a,d: US Project Tycho 51-state spatial synchrony (active, fixed, missing-excluded explicit-zero, and continuously reporting cohorts)"
 Fig6b_GlobalID2_Subnat_Tr,Fig. 6b / T24,13,19,"Main Fig. 6b: GlobalID2 6-country subnational spatial synchrony trends & 1,000-rep network bootstraps"
 Fig6b_GlobalID2_Subnat_Ser,Fig. 6b / T24,140,9,GlobalID2 6-country rolling 5-year subnational spatial synchrony trajectories
-Fig6c_3Archive_Minimax,Fig. 6c / T29a,55,8,[ADDED v3] Main Fig. 6c: 24-indicator & pure-synthetic zero-shot meta-learning two-regime duality & 3-archive Minimax summary
+Fig6c_3Archive_Minimax,Fig. 6c / T29a,6,8,"[UPDATED v4] Main Fig. 6c: Within-pathogen US comparison (All/Measles/Pertussis vs annual cases), China 1k-10k, and GlobalID2 (All & Pre-2020 >=380/yr; Pertussis 87/0 vs Measles 0/43)"
 Fig6c_US_Locked_ROC,Fig. 6c / T27,186,27,[ADDED v3] Main Fig. 6c: Timestamp-locked US Project Tycho blind ROC/AUC & China frozen-threshold transfer (78.4-79.1% vs 50.9%)
 Fig6c_GlobalID2_IAAFT,Fig. 6 / T21,84,23,GlobalID2 14 episodes Kendall tau & 500-rep IAAFT / Holm / BH-FDR
 Fig6c_GlobalID2_ROC_Curves,Fig. 6 / T22,669,6,"GlobalID2 cross-country ROC curve coordinates (FPR, TPR)"

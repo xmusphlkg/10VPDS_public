@@ -123,11 +123,11 @@ p_a <- ggplot(df_a, aes(x = med_ann_cases)) +
   geom_vline(xintercept = 200, linetype = "dashed", colour = "#D97706", linewidth = 0.55) +
   geom_hline(yintercept = 0, linetype = "dashed", colour = "#475569", linewidth = 0.45) +
   # Region annotations (zero overlap)
-  annotate("text", x = 34, y = 0.96, label = "Sparse inversion zone\n(<200/yr; AR(1) flips +)",
-           hjust = 0, vjust = 1, size = 2.40, fontface = "bold", colour = "#92400E", lineheight = 1.06) +
+  annotate("text", x = 34, y = 0.96, label = "<200/yr sparse zone\n(varies by country & metric)",
+           hjust = 0, vjust = 1, size = 2.35, fontface = "bold", colour = "#92400E", lineheight = 1.06) +
   annotate("label", x = 29500, y = 0.96,
-           label = "Large-pop (>=100M, >=215/yr): 12/12 multilag & Persist5 neg (100%)\n11/12 AR(1) neg | 10/10 spatial AR(1) neg\nFilled = multilag recovery | Open = AR(1) | *DE: incomplete control",
-           hjust = 1, vjust = 1, size = 2.15, fontface = "bold", colour = "#065F46",
+           label = "Large-pop (>=100M, N. America & Asia): 12/12 multilag & Persist5 neg\n11/12 AR(1) neg | 10/10 spatial AR(1) neg | 8/10 fixed sync neg\nFilled = multilag recovery | Open = AR(1) | *DE: incomplete control",
+           hjust = 1, vjust = 1, size = 2.10, fontface = "bold", colour = "#065F46",
            fill = alpha("white", 0.94), label.size = 0.25, lineheight = 1.12) +
   # Vertical connector between multilag_recovery and classical AR(1)
   geom_segment(
@@ -169,9 +169,9 @@ p_a <- ggplot(df_a, aes(x = med_ann_cases)) +
   ) +
   labs(
     title = "a",
-    subtitle = "Cross-continental 12/12 population-scale law across 15 historical eliminations",
+    subtitle = "Population-scale operating boundary across 15 historical retreat/elimination segments",
     x = "Median annual reported cases (log scale)",
-    y = expression("Elimination Kendall's " * tau * " (expect < 0)")
+    y = expression("Retreat / elimination Kendall's " * tau * " (expect < 0)")
   ) +
   theme_sci(8.5) +
   theme(
@@ -182,79 +182,117 @@ p_a <- ggplot(df_a, aes(x = med_ann_cases)) +
   )
 
 # ==============================================================================
-# Panel b: Pre-Pandemic Century-Scale Bidirectional Spatial Symmetry + GlobalID2
-# Sources: us_tycho_spatial_synchrony_trends.csv & ext_val_spatial_synchrony_trends.csv
+# Panel b: US Reporting-Dropout Audit (Orig. Fixed vs Missing-Excl. / Cohort) + GlobalID2
+# Sources: audit_us_spatial_missing_vs_zero.csv & ext_val_spatial_synchrony_trends.csv
 # ==============================================================================
-us_sp <- read.csv(file.path(ext_dir, "results", "uk_us_validation", "us_tycho_spatial_synchrony_trends.csv"), stringsAsFactors = FALSE)
-gl_sp <- read.csv(file.path(ext_dir, "results", "globalid_subnational", "ext_val_spatial_synchrony_trends.csv"), stringsAsFactors = FALSE)
+us_aud <- read.csv(file.path(ext_dir, "outputs", "audit_us_spatial_missing_vs_zero.csv"), stringsAsFactors = FALSE)
+gl_sp  <- read.csv(file.path(ext_dir, "results", "globalid_subnational", "ext_val_spatial_synchrony_trends.csv"), stringsAsFactors = FALSE)
 
-pick_row <- function(df, id_col, id_val, use_fixed, label, group_lbl) {
-  r <- df[df[[id_col]] == id_val, ][1, ]
+pick_us_pair <- function(id_val, label, group_lbl, use_cohort = FALSE) {
+  r <- us_aud[us_aud$episode_id == id_val, ][1, ]
+  tau_alt <- if (use_cohort) r$def2a_cont_act_tau else r$def3b_me_raw_tau
+  p_alt   <- if (use_cohort) r$def2a_cont_act_p   else r$def3b_me_raw_p
   tibble::tibble(
-    label = label,
-    group = group_lbl,
-    tau   = if (use_fixed) r$tau_fixed else r$tau_active,
-    lo    = if (use_fixed) r$boot_ci_fixed_lo else r$boot_ci_active_lo,
-    hi    = if (use_fixed) r$boot_ci_fixed_hi else r$boot_ci_active_hi,
-    p     = if (use_fixed) r$p_boot_fixed else r$p_boot_active
+    label     = label,
+    group     = group_lbl,
+    tau_orig  = r$orig_fixed_tau,
+    p_orig    = r$orig_fixed_p,
+    tau_clean = tau_alt,
+    p_clean   = p_alt,
+    has_pair  = TRUE
+  )
+}
+
+pick_gl <- function(id_val, use_fixed, label, group_lbl) {
+  r <- gl_sp[gl_sp$window_spec == id_val, ][1, ]
+  tibble::tibble(
+    label     = label,
+    group     = group_lbl,
+    tau_orig  = NA_real_,
+    p_orig    = NA_real_,
+    tau_clean = if (use_fixed) r$tau_fixed else r$tau_active,
+    p_clean   = if (use_fixed) r$p_boot_fixed else r$p_boot_active,
+    has_pair  = FALSE
   )
 }
 
 df_b <- bind_rows(
-  # Group 1: US 51-State Pre-Pandemic Elimination Decoupling (6/6 negative)
-  pick_row(us_sp, "episode_id", "US_Polio_Elim_1958_1968",        TRUE,  "US Polio (1958-68, 44 st.)",          "Pre-pandemic elimination (US 51-state)"),
-  pick_row(us_sp, "episode_id", "US_Pertussis_wP_1978_1989",      FALSE, "US Pertussis wP (1978-89, active)",   "Pre-pandemic elimination (US 51-state)"),
-  pick_row(us_sp, "episode_id", "US_Mumps_Retreat_1974_2002",     TRUE,  "US Mumps (1974-2002, 38 st.)",        "Pre-pandemic elimination (US 51-state)"),
-  pick_row(us_sp, "episode_id", "US_Rubella_Elim_1972_2002",      TRUE,  "US Rubella (1972-2002, 8 st.)",       "Pre-pandemic elimination (US 51-state)"),
-  pick_row(us_sp, "episode_id", "US_Measles_Post91_Elim_1991_2002",TRUE, "US Measles (1991-2002, 39 st.)",      "Pre-pandemic elimination (US 51-state)"),
-  pick_row(us_sp, "episode_id", "US_Smallpox_Erad_1934_1952",     TRUE,  "US Smallpox (1934-52, 47 st.)",       "Pre-pandemic elimination (US 51-state)"),
-  # Group 2: Pre-Pandemic Endogenous Re-Synchronization (no COVID-NPI)
-  pick_row(us_sp, "episode_id", "US_Pertussis_FullPost78_1978_2011",TRUE,"US Pertussis (1978-2011, 41 st.)",    "Pre-pandemic endogenous re-sync"),
-  pick_row(us_sp, "episode_id", "US_Pertussis_Pre2012_1997_2011", TRUE,  "US Pertussis (1997-2011, 41 st.)",    "Pre-pandemic endogenous re-sync"),
-  pick_row(gl_sp, "window_spec","Australia_Pertussis_2004_2008",  TRUE,  "Australia Pertussis (2004-08, 8 st.)","Pre-pandemic endogenous re-sync"),
-  pick_row(gl_sp, "window_spec","Brazil_Pertussis_2011_2015",     TRUE,  "Brazil Pertussis wP (2011-15, 27 st.)","Pre-pandemic endogenous re-sync"),
+  # Group 1: US Pre-Pandemic Eliminations / Retreats (Orig. fixed vs missing-excluded)
+  pick_us_pair("US_Polio_Elim_1958_1968",          "US Polio (1958-68)",                  "US pre-pandemic retreat/elim.", FALSE),
+  pick_us_pair("US_Measles_Post91_Elim_1991_2002", "US Measles (1991-2002)",              "US pre-pandemic retreat/elim.", FALSE),
+  pick_us_pair("US_Smallpox_Erad_1934_1952",       "US Smallpox (1934-52)",               "US pre-pandemic retreat/elim.", FALSE),
+  pick_us_pair("US_Rubella_Elim_1972_2002",        "US Rubella (1972-2002)",              "US pre-pandemic retreat/elim.", FALSE),
+  pick_us_pair("US_Mumps_Retreat_1974_2002",       "US Mumps (1974-2002, 12 cont.)",      "US pre-pandemic retreat/elim.", TRUE),
+  pick_us_pair("US_Pertussis_wP_1978_1989",        "US Pertussis wP (1978-89, 5 cont.)",  "US pre-pandemic retreat/elim.", TRUE),
+  # Group 2: Pre-Pandemic Endogenous Re-Synchronization
+  pick_us_pair("US_Pertussis_FullPost78_1978_2011","US Pertussis (1978-2011, full)",      "Pre-pandemic endogenous re-sync", FALSE),
+  pick_us_pair("US_Pertussis_Pre2012_1997_2011",   "US Pertussis (1997-2011, 31 cont.)",  "Pre-pandemic endogenous re-sync", TRUE),
+  pick_gl("Australia_Pertussis_2004_2008",   TRUE, "Australia Pertussis (2004-08, 8 st.)","Pre-pandemic endogenous re-sync"),
+  pick_gl("Brazil_Pertussis_2011_2015",      TRUE, "Brazil Pertussis wP (2011-15, 27 st.)","Pre-pandemic endogenous re-sync"),
   # Group 3: Post-COVID-NPI Re-Synchronization (GlobalID2)
-  pick_row(gl_sp, "window_spec","Sweden_Pertussis_2020_2026",     TRUE,  "Sweden Pertussis (2020-26, 21 cty.)", "Post-COVID-NPI re-sync (GlobalID2)"),
-  pick_row(gl_sp, "window_spec","Germany_Pertussis_2013_2023",    TRUE,  "Germany Pertussis (2013-23, 16 st.)", "Post-COVID-NPI re-sync (GlobalID2)"),
-  pick_row(gl_sp, "window_spec","Japan_Pertussis_2022_2026",      TRUE,  "Japan Pertussis (2022-26, 47 pref.)", "Post-COVID-NPI re-sync (GlobalID2)"),
-  pick_row(gl_sp, "window_spec","United States_Pertussis_2018_2026",FALSE,"US Pertussis (2018-26, 51 jurisd.)", "Post-COVID-NPI re-sync (GlobalID2)")
+  pick_gl("Sweden_Pertussis_2020_2026",      TRUE, "Sweden Pertussis (2020-26, 21 cty.)", "Post-COVID-NPI re-sync (GlobalID2)"),
+  pick_gl("Germany_Pertussis_2013_2023",     TRUE, "Germany Pertussis (2013-23, 16 st.)", "Post-COVID-NPI re-sync (GlobalID2)"),
+  pick_gl("Japan_Pertussis_2022_2026",       TRUE, "Japan Pertussis (2022-26, 47 pref.)", "Post-COVID-NPI re-sync (GlobalID2)"),
+  pick_gl("United States_Pertussis_2018_2026",FALSE,"US Pertussis (2018-26, 51 jurisd.)", "Post-COVID-NPI re-sync (GlobalID2)")
 ) %>%
   mutate(
     group = factor(group, levels = c(
-      "Pre-pandemic elimination (US 51-state)",
+      "US pre-pandemic retreat/elim.",
       "Pre-pandemic endogenous re-sync",
       "Post-COVID-NPI re-sync (GlobalID2)"
     )),
-    sig = p < 0.05,
-    p_lbl = ifelse(p <= 0.001, "P = 0.001", sprintf("P = %.3f", p)),
+    sig_clean = p_clean < 0.05,
+    p_lbl = ifelse(p_clean <= 0.001, "P = 0.001", sprintf("P = %.3f", p_clean)),
     y_order = rev(row_number())
   )
 
 grp_pal_b <- c(
-  "Pre-pandemic elimination (US 51-state)" = "#2563EB",
-  "Pre-pandemic endogenous re-sync"        = "#DC2626",
-  "Post-COVID-NPI re-sync (GlobalID2)"     = "#D97706"
+  "US pre-pandemic retreat/elim."      = "#2563EB",
+  "Pre-pandemic endogenous re-sync"    = "#DC2626",
+  "Post-COVID-NPI re-sync (GlobalID2)" = "#D97706"
 )
 
-p_b <- ggplot(df_b, aes(x = tau, y = y_order, colour = group)) +
+p_b <- ggplot(df_b, aes(y = y_order, colour = group)) +
   geom_hline(yintercept = c(4.5, 8.5), linetype = "dotted", colour = "#94A3B8", linewidth = 0.45) +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "#475569", linewidth = 0.45) +
-  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.25, linewidth = 0.65, alpha = 0.85) +
-  geom_point(aes(fill = ifelse(sig, as.character(group), "ns")),
-             shape = 21, size = 2.8, stroke = 0.75) +
-  geom_text(aes(x = 1.04, label = p_lbl), hjust = 0, size = 2.15, fontface = "bold", colour = "#334155") +
-  annotate("text", x = -0.98, y = 14.42, label = "6/6 US pre-pandemic eliminations decouple",
-           hjust = 0, size = 2.25, fontface = "bold", colour = "#1D4ED8") +
-  annotate("text", x = -0.98, y = 8.15, label = "Pre-pandemic re-sync",
-           hjust = 0, size = 2.25, fontface = "bold", colour = "#991B1B") +
-  annotate("text", x = -0.98, y = 4.15, label = "Post-NPI re-sync",
-           hjust = 0, size = 2.25, fontface = "bold", colour = "#B45309") +
+  # Dumbbell connectors showing shift from original fixed panel -> missing-excluded / continuous cohort
+  geom_segment(
+    data = df_b %>% filter(has_pair),
+    aes(x = tau_orig, xend = tau_clean, y = y_order, yend = y_order),
+    colour = "#94A3B8", linewidth = 0.85, alpha = 0.85,
+    arrow = arrow(length = unit(0.11, "cm"), type = "closed"),
+    show.legend = FALSE
+  ) +
+  # Open squares = Original fixed panel (missing filled as r = 0)
+  geom_point(
+    data = df_b %>% filter(has_pair),
+    aes(x = tau_orig),
+    shape = 22, fill = "white", size = 2.45, stroke = 0.75, alpha = 0.90,
+    show.legend = FALSE
+  ) +
+  # Circles = Missing-excluded / continuous cohort (or GlobalID2); filled if P < 0.05, white if NS
+  geom_point(
+    aes(x = tau_clean, fill = ifelse(sig_clean, as.character(group), "ns")),
+    shape = 21, size = 3.0, stroke = 0.80
+  ) +
+  geom_text(
+    aes(x = 1.04, label = p_lbl),
+    hjust = 0, size = 2.15, fontface = "bold",
+    colour = ifelse(df_b$sig_clean, "#0F172A", "#64748B")
+  ) +
+  annotate("text", x = -0.99, y = 14.48,
+           label = "US dropout audit: orig. fixed (square) -> missing-excl./cohort (circle; open = NS)",
+           hjust = 0, size = 2.08, fontface = "bold", colour = "#1E3A8A") +
+  annotate("text", x = -0.99, y = 8.36, label = "Pre-pandemic endogenous re-sync",
+           hjust = 0, size = 2.08, fontface = "bold", colour = "#991B1B") +
+  annotate("text", x = -0.99, y = 4.32, label = "Post-NPI re-sync (GlobalID2)",
+           hjust = 0, size = 2.08, fontface = "bold", colour = "#B45309") +
   scale_colour_manual(values = grp_pal_b, name = NULL) +
   scale_fill_manual(
     values = c(grp_pal_b, "ns" = "white"),
     guide = "none"
   ) +
-  scale_y_continuous(breaks = df_b$y_order, labels = df_b$label, limits = c(0.4, 14.75)) +
+  scale_y_continuous(breaks = df_b$y_order, labels = df_b$label, limits = c(0.4, 14.80)) +
   scale_x_continuous(
     limits = c(-1.00, 1.38),
     breaks = c(-1.0, -0.5, 0.0, 0.5, 1.0),
@@ -262,13 +300,13 @@ p_b <- ggplot(df_b, aes(x = tau, y = y_order, colour = group)) +
   ) +
   labs(
     title = "b",
-    subtitle = "Century-scale bidirectional spatial symmetry (1,000-rep state-network bootstrap)",
-    x = expression("Subnational spatial synchrony Kendall's " * tau * " (95% bootstrap CI)"),
+    subtitle = "Spatial synchrony before vs after excluding US reporting dropout (1,000-rep bootstrap)",
+    x = expression("Subnational spatial synchrony Kendall's " * tau),
     y = NULL
   ) +
   theme_sci(8.3) +
   theme(
-    axis.text.y = element_text(size = 7.15),
+    axis.text.y = element_text(size = 7.10),
     legend.position = "bottom",
     legend.direction = "horizontal",
     legend.margin = margin(t = -3)
@@ -276,64 +314,56 @@ p_b <- ggplot(df_b, aes(x = tau, y = y_order, colour = group)) +
   guides(colour = guide_legend(nrow = 2))
 
 # ==============================================================================
-# Panel c: Pure-Synthetic Zero-Shot Meta-Learning Two-Regime Duality & Minimax
-# Source: revision/meta_ews/uk_us_locked_holdout/three_archive_minimax_summary.csv
+# Panel c: Within-Pathogen US Comparison & GlobalID2 Cross-Archive Audit
+# Source: revision/meta_ews/uk_us_locked_holdout/fig6c_within_pathogen_and_globalid_audit.csv
 # ==============================================================================
 df_mm <- read.csv(file.path(meta_dir, "three_archive_minimax_summary.csv"), stringsAsFactors = FALSE)
+df_c_raw <- read.csv(file.path(meta_dir, "fig6c_within_pathogen_and_globalid_audit.csv"), stringsAsFactors = FALSE)
 
-c_specs <- tibble::tribble(
-  ~stratum,                        ~model,                        ~model_lbl,
-  "All_Labeled_Temporal",          "ann_mean",                    "Naive annual cases",
-  "All_Labeled_Temporal",          "csd_ar1_spearman",            "Classical AR(1)",
-  "All_Labeled_Temporal",          "csd_multilag_recovery",       "Multilag recovery",
-  "All_Labeled_Temporal",          "MonoLogistic_Temp20",         "MonoLogistic Temp20 (full)",
-  "All_Labeled_Temporal",          "Locked_MonoLog_Persist5",     "Locked MonoLog Persist5",
-  "All_Labeled_Temporal",          "Locked_epiFFORMA_Persist5",   "Locked epiFFORMA Persist5",
-  "Subnational_Overlap_SpatioTemp","EqualWeight_SpatioTemp24",    "EqualWt SpatioTemp24 (subnat)*"
-)
-
-df_c <- c_specs %>%
-  left_join(df_mm, by = c("stratum", "model")) %>%
-  select(model_lbl, auc_china, auc_us_specB, auc_globalid2, pooled_3archive, min_3archive) %>%
+df_c <- df_c_raw %>%
+  select(model_lbl, auc_china_matched, auc_us_all, auc_us_measles, auc_us_pertussis,
+         auc_globalid_all, auc_globalid_pre20_ge380) %>%
   pivot_longer(-model_lbl, names_to = "col_key", values_to = "auc") %>%
   mutate(
-    model_lbl = factor(model_lbl, levels = rev(c_specs$model_lbl)),
+    model_lbl = factor(model_lbl, levels = rev(df_c_raw$model_lbl)),
     col_lbl = factor(
       col_key,
-      levels = c("auc_china", "auc_us_specB", "auc_globalid2", "pooled_3archive", "min_3archive"),
-      labels = c("China 76-yr\n(n = 84)", "US Non-NPI\n(Locked, 169)", "GlobalID2\n(NPI, 130)", "3-Archive\nPooled (383)", "3-Archive\nMinimax Floor")
+      levels = c("auc_china_matched", "auc_us_all", "auc_us_measles", "auc_us_pertussis",
+                 "auc_globalid_all", "auc_globalid_pre20_ge380"),
+      labels = c("China 1k-10k\n(22/32)", "US All\n(29/140)", "US Measles\n(9/12)", "US Pertussis\n(20/12)",
+                 "GlobalID2 All*\n(87/43)", "GlobalID2 Pre-20*\n>=380/yr (47/16)")
     ),
-    txt = fmt3(auc),
-    txt_col = ifelse(auc >= 0.80 | auc <= 0.52, "white", "#0F172A")
+    txt = ifelse(is.na(auc), "—", fmt3(auc)),
+    txt_col = ifelse(is.na(auc), "#64748B", ifelse(auc >= 0.80 | auc <= 0.52, "white", "#0F172A"))
   )
 
 p_c <- ggplot(df_c, aes(x = col_lbl, y = model_lbl, fill = auc)) +
   geom_tile(colour = "white", linewidth = 0.9) +
-  geom_text(aes(label = txt, colour = txt_col), size = 2.75, fontface = "bold") +
-  # Subtle divider before summary columns (Pooled & Minimax)
-  geom_vline(xintercept = 3.5, colour = "#0F172A", linewidth = 0.75) +
+  geom_text(aes(label = txt, colour = txt_col), size = 2.65, fontface = "bold") +
+  # Dividers separating China | US (overall & within-pathogen) | GlobalID2 (pathogen-confounded)
+  geom_vline(xintercept = c(1.5, 4.5), colour = "#0F172A", linewidth = 0.70) +
   scale_colour_identity() +
   scale_fill_gradient2(
     low = "#B91C1C", mid = "#FEF9C3", high = "#0F766E",
-    midpoint = 0.67, limits = c(0.45, 0.92), oob = squish,
+    midpoint = 0.67, limits = c(0.45, 0.92), oob = squish, na.value = "#F1F5F9",
     name = "ROC AUC",
     breaks = c(0.50, 0.65, 0.80, 0.90)
   ) +
   labs(
     title = "c",
-    subtitle = "Pure-synthetic zero-shot two-regime duality & 3-archive minimax (*subnational overlap N = 269)",
+    subtitle = "Within-pathogen US comparison (models vs annual cases) & GlobalID2 transfer audit",
     x = NULL,
     y = NULL,
-    caption = "China pre-2004 frozen threshold -> US blind transfer: MonoLogistic Temp20 78.4% & epiFFORMA ST24 79.1% bal. acc. vs Classical AR(1) 50.9%"
+    caption = "*GlobalID2 labels coincide 100% with pathogen (Pertussis 87/0 vs Measles 0/43). Persist5 features selected on China+GlobalID2; locked US hold-out 0.662 (1k-10k: 0.523)."
   ) +
-  theme_sci(8.4) +
+  theme_sci(8.3) +
   theme(
     panel.grid = element_blank(),
     axis.line = element_blank(),
     axis.ticks = element_blank(),
-    axis.text.x = element_text(size = 7.4, face = "bold", colour = "#0F172A", lineheight = 1.05),
-    axis.text.y = element_text(size = 7.6, face = "bold", colour = "#0F172A"),
-    plot.caption = element_text(size = 7.1, face = "bold", colour = "#1E3A8A", hjust = 0, margin = margin(t = 5)),
+    axis.text.x = element_text(size = 7.0, face = "bold", colour = "#0F172A", lineheight = 1.05),
+    axis.text.y = element_text(size = 7.4, face = "bold", colour = "#0F172A"),
+    plot.caption = element_text(size = 6.7, face = "bold", colour = "#1E3A8A", hjust = 0, margin = margin(t = 5)),
     legend.position = "bottom",
     legend.key.width = unit(1.15, "cm"),
     legend.key.height = unit(0.24, "cm"),

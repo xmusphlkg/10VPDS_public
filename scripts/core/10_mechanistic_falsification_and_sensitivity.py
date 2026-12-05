@@ -706,7 +706,7 @@ def _task2a_worker(args):
         sig_shared=sig_sh,
         delay_mo=delay_mo,
         delay_mechanism=delay_mode,
-        p_rep_spec=f"{prep_start:.2f}" if prep_start == prep_end else f"{prep_start:.2f}->{prep_end:.2f}",
+        p_rep_spec=(f"{prep_start:.4f}" if prep_start < 0.05 else f"{prep_start:.2f}") if prep_start == prep_end else f"{prep_start:.2f}->{prep_end:.2f}",
         ann_cases_med=round(float(np.median(ann_cs)), 1),
         ar1_med=round(float(np.median(ar1_arr)), 4),
         ar1_lo=round(float(np.percentile(ar1_arr, 10)), 4),
@@ -744,6 +744,7 @@ def run_task2a_falsification_false_positive(sub: dict) -> pd.DataFrame:
         {**base, "group": "Reference", "setting": "Ref_Subcritical_Baseline_R0.50_prep0.15"},
         {**base, "group": "Reference", "setting": "Ref_Subcritical_FullRep_R0.50_prep1.00", "prep_start": 1.0, "prep_end": 1.0},
         {**base, "group": "Reference", "setting": "Ref_TrueCritical_R0.95_prep0.15", "reff": 0.95},
+        {**base, "group": "Reference", "setting": "Ref_TrueCritical_R0.95_VolMatched", "reff": 0.95, "prep_start": 0.15 * (3117.4 / 51416.1), "prep_end": 0.15 * (3117.4 / 51416.1)},
         # (a) Seasonal forcing amplitude (static + 10-yr ramp)
         {**base, "group": "Seasonality", "setting": "Seas_Static_0.10", "alpha_start": 0.10, "alpha_end": 0.10},
         {**base, "group": "Seasonality", "setting": "Seas_Static_0.25", "alpha_start": 0.25, "alpha_end": 0.25},
@@ -780,7 +781,10 @@ def run_task2a_falsification_false_positive(sub: dict) -> pd.DataFrame:
     verdicts = []
     for _, r in df.iterrows():
         if r["confounder_group"] == "Reference":
-            verdicts.append("True_Positive_Critical" if r["reff_true"] >= 0.90 else "Baseline_Subcritical")
+            if "VolMatched" in r["setting"]:
+                verdicts.append("True_Positive_Critical_VolMatched")
+            else:
+                verdicts.append("True_Positive_Critical" if r["reff_true"] >= 0.90 else "Baseline_Subcritical")
         else:
             ref_s = base_sync_100 if r["p_rep_spec"] == "1.00" else base_sync_15
             if r["ar1_med"] >= 0.55:
